@@ -299,7 +299,7 @@ function show(){
   $("trail").setAttribute("d",p.back?path(UP):path(UP.slice(0,p.i))+"L"+u.join(" "));$("ret").setAttribute("d",p.back?"M"+v.join(" ")+"L"+DN.slice(p.i).map(q=>q[2]+" "+q[3]).join("L"):"");
   $("arr").innerHTML=ARR.map((a,k)=>(k%2===0&&(p.back||a[2]<p.at)?tip(UP,a,"#005fb8",0):"")+(k%2&&p.back&&a[2]>p.at?tip(DN,a,"#d1341f",180):"")).join("");
   $("place").textContent=p.at<40?"Home":km===TOT||p.near[1]?`Near ${p.near[1]?p.near[0]+", "+p.near[1]:"home"}`:"Near home";
-  const left=fmt(p.back?p.at:END-p.at)+(p.back?" km to home":" km to St. John's");$("dir").textContent=(LAP>1?`Trip ${LAP} · `:"")+left;$("lap").setAttribute("transform",`translate(${p.x.toFixed(1)} ${(p.y-22).toFixed(1)})`);
+  const left=fmt(km)+" km driven";$("dir").textContent=(LAP>1?`Trip ${LAP} · `:"")+left;$("lap").setAttribute("transform",`translate(${p.x.toFixed(1)} ${(p.y-22).toFixed(1)})`);
   $("bar").value=km;
 }
 const stop=()=>{cancelAnimationFrame(raf);raf=0;$("play").textContent="Play trip"};
