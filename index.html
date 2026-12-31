@@ -128,6 +128,7 @@ tr.new td{background:#eaf3fb}
   <form class="card" id="sform" novalidate>
     <label>Apps Script link<input id="su" type="url" autocomplete="off" autocapitalize="off" placeholder="https://script.google.com/macros/s/.../exec"></label>
     <label>Access key<input id="sk" type="password" autocomplete="off" autocapitalize="off"></label>
+    <button type="button" id="sks">Show key</button>
     <p id="serr" class="warn" role="alert"></p>
     <button class="go" id="sgo">Connect</button><button type="button" id="sno">Cancel</button>
   </form>
@@ -443,8 +444,10 @@ $("retry").onclick=load;
 document.addEventListener("visibilitychange",()=>{if(api&&key&&!document.hidden&&Date.now()-at>3e5&&!$("dlg").open)load()});
 document.addEventListener("gesturestart",e=>e.preventDefault());
 const ro=new ResizeObserver(chart);ro.observe($("chart"));
-function setup(can){document.querySelector("main").hidden=true;$("setup").hidden=false;$("su").value=api||"";$("sk").value=key||"";$("sno").hidden=!can;$("old").hidden=can;$("serr").textContent="";scrollTo(0,0)}
+function setup(can){document.querySelector("main").hidden=true;$("setup").hidden=false;$("su").value=api||"";$("sk").value=key||"";seeKey(false);$("sno").hidden=!can;$("old").hidden=can;$("serr").textContent="";scrollTo(0,0)}
 function home(){$("setup").hidden=true;document.querySelector("main").hidden=false;draw()}
+function seeKey(on){$("sk").type=on?"text":"password";$("sks").textContent=on?"Hide key":"Show key"}
+$("sks").onclick=()=>seeKey($("sk").type==="password");
 $("gear").onclick=()=>setup(true);$("sno").onclick=home;
 $("sform").onsubmit=async e=>{
   e.preventDefault();const u=$("su").value.trim(),k=$("sk").value.trim(),b=$("sgo"),was=[api,key];
