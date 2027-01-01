@@ -332,6 +332,30 @@ sault(){const S_="#d8d2c2",K="#8f8a7c";let s=P("M-250 0L-215 -13H175L205 0Z","#4
  s+=arch(-155,-14,34,32,16)+arch(-14,92,27,25,12);
  for(const x of[-155,-14,92])s+=L(`M${x} -44L${x-5} -28M${x} -44L${x+5} -28`,S_,2)+P(`M${x-8} -28H${x+8}L${x+9} 0H${x-9}Z`,"#a89f90")+P(`M${x+2} -28H${x+8}L${x+9} 0H${x+2}Z`,"#857c6e");
  for(const[x,y]of[[118,-40],[142,-32],[166,-23],[190,-15]])s+=P(`M${x-3.500} ${y}H${x+3.500}V0H${x-3.500}Z`,"#b3aa9b");return s},
+niagara(){const t=TR(520,642,.27),r=rng(23);
+ const T_=[[80,420],[150,402],[220,385],[280,362],[330,331],[380,307],[430,290],[470,280],[530,276],[600,276],[660,280],[730,288],[800,301],[860,318],[920,346],[968,380]],B_=[[112,552],[180,526],[240,504],[300,478],[345,446],[395,420],[440,404],[480,396],[535,392],[600,392],[660,394],[725,401],[785,417],[845,444],[892,476],[925,524]];
+ const at_=(A,u)=>{const q=u*(A.length-1),i=Math.min(A.length-2,q|0),f=q-i;return[0,1].map(k=>A[i][k]+(A[i+1][k]-A[i][k])*f)},j=A=>A.map(p=>f1(p[0])+" "+f1(p[1])).join("L");
+ // far shore and the river above the falls
+ let s=P(t("M-190 250L-190 226Q200 214 520 222T1260 222L1260 250Z"),"#6a9a68")+leafy(81,64,-108,6,10,["#5f8f5a","#6f9a55","#4f7f52"],-176,196)+P(t("M-190 246L1260 240L1290 400L968 392L-30 440L-210 440Z"),G("#6fb0d2","#3f86b4",-110,-60));
+ let w="";for(let i=0;i<70;i++){const x=-120+r()*1300,y=252+r()*(x>300&&x<860?22:90);w+=`M${f1(x)} ${f1(y)}L${f1(x+14+r()*34)} ${f1(y-1)}`}s+=L(t(w),"#eaf6fb",.9,'opacity=".85"')+P(t("M90 322Q130 300 200 306Q250 306 262 318Q200 330 90 326ZM880 268Q930 250 985 262L990 276Q930 284 880 272Z"),"#4f7f4a");
+ // basin
+ s+=P(t("M100 540L240 440L440 360L600 340L760 350L930 460L900 600L1000 645L40 645Z"),G("#8fcfd0","#3d8f9f",-60,0));
+ // curtain of water
+ s+=P(t("M"+j(T_)+"L"+j([...B_].reverse())+"Z"),G("#7cc9c0","#ffffff",-97,-34));let a="",b="",c="";
+ for(let i=0;i<190;i++){const u=r(),p=at_(T_,u),q=at_(B_,u),m=r()*.5,n=m+.25+r()*.4,z=f=>f1(p[0]+(q[0]-p[0])*f)+" "+f1(p[1]+(q[1]-p[1])*f),d=`M${z(i%3?m:0)}L${z(Math.min(1,n))}`;i%3==0?a+=d:i%3==1?b+=d:c+=`M${z(.04)}L${z(1)}`}
+ s+=L(t(a),"#3fa39b",.5,'opacity=".45"')+L(t(b),"#ffffff",.8,'opacity=".8"')+`<style>@keyframes fw{to{stroke-dashoffset:-25}}.fw{stroke-dasharray:12 3 6 4;animation:fw .9s linear infinite}@media (prefers-reduced-motion:reduce){.fw{animation:none}}</style>`+L(t(c),"#ffffff",.7,'class="fw" opacity=".9"')+L(t("M"+j(T_)),"#dff3f1",1.200);
+ // cliffs on both sides
+ s+=P(t("M82 420L40 418L-60 428L-160 446L-300 645L130 645L150 600L118 552Z"),"#857a6c")+P(t("M82 420L40 418L-60 428L-160 446L-200 500L-60 470L60 470L104 510Z"),"#6f9450")+P(t("M-240 560Q-100 540 60 590L150 600L135 645L-300 645Z"),"#5f8748")+L(t("M20 480L26 560M60 474L72 570M-30 478L-34 548M90 500L104 560"),"#655b50",.8);
+ s+=P(t("M966 380L1010 372L1290 384L1420 645L770 645L850 600L925 526Z"),"#7ba055")+P(t("M966 380L1006 378L985 450L955 520L900 590L820 645L770 645L850 600L925 526Z"),"#8a7f70")+P(t("M1012 378L1034 379L1020 450L990 530L930 600L880 645L850 645L912 592L972 522L1000 450Z"),"#d8d0bd");
+ // mist and a rainbow
+ s+=["#e46a5e","#f0a550","#f2dc62","#74c080","#5c9fd8","#9a7cc8"].map((c,i)=>`<path d="M${f1(-34+i*1.1)} -18A${f1(52-i*1.1)} ${f1(52-i*1.1)} 0 0 1 ${f1(70-i*1.1)} -18" fill="none" stroke="${c}" stroke-width="1.200" opacity=".5"/>`).join("");
+ s+=`<defs><radialGradient id="zm"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`+[[300,505,170,62,.6],[430,455,200,84,.65],[600,440,230,92,.7],[740,458,190,76,.65],[860,505,130,50,.6],[180,548,140,40,.6],[520,390,150,90,.5],[640,320,120,120,.4],[560,230,80,110,.25]].map(([x,y,a,b,o])=>`<ellipse cx="${f1((x-520)*.27)}" cy="${f1((y-642)*.27)}" rx="${f1(a*.27)}" ry="${f1(b*.27)}" fill="url(#zm)" opacity="${Math.min(1,o*1.5)}"/>`).join("");
+ let fo="";for(let i=0;i<40;i++){const x=130+r()*720,y=550+r()*88;fo+=`M${f1(x)} ${f1(y)}Q${f1(x+12)} ${f1(y-6)} ${f1(x+24+r()*20)} ${f1(y+r()*4)}`}s+=L(t(fo),"#f2fbfb",.8,'opacity=".8"');
+ // tour boat
+ s+=at(12,-12,FL(P("M-15 -4H15L11 2H-12Z","#2f4f74")+P("M-13 -4V-9.500H11V-4Z","#fff")+P("M-12 -9.500V-10.500H10V-9.500Z","#2f4f74")+P(wins(-11,-8,7,1,3,0,1.900,2,"#4c6b82").match(/d="([^"]*)"/)[1],"#4c6b82")+P(Array.from({length:16},(_,i)=>disc(-11+i*1.400,-11.600,.75)).join(""),"#c8323a")+L("M11 -4V-16","#59656f",.6)));
+ // Skylon Tower
+ const k=TR(508,900,.108);s+=at(146,-71,P(k("M480 352L540 352L562 902L458 902Z"),"#e6ddc8")+P(k("M514 352L540 352L562 902L526 902Z"),"#bfb39a")+L(k("M492 360L484 900M505 360L503 900M519 360L526 900"),"#8f8470",.6)+P(k("M426 326L592 326L562 350L540 362L480 362L454 350Z"),"#cfc4ac")+P(k("M411 280L606 280L593 328L427 328Z"),"#f3ecdc")+P(k("M414 284L603 284L600 297L418 297ZM421 303L597 303L594 317L425 317Z"),"#34424e")+P(k("M418 262L600 262L606 281L412 281Z"),"#6b4b3a")+P(k("M440 252L578 252L600 264L418 264Z"),"#c8b79a")+P(k("M476 222L540 222L546 252L470 252Z"),"#7a5745")+P(k("M474 214L542 214L542 224L474 224Z"),"#e9dfca")+L(k("M508 214L508 132"),"#d8cfbd",1)+P(k("M524 560L532 560L532 590L524 590Z"),"#f0b429"));
+ return s+leafy(83,9,-70,9,15,["#4f7f4a","#5f8f50"],120,200)+leafy(84,7,0,16,24,["#4f8344","#5e9250","#467a42"],118,186)+leafy(85,6,-38,9,14,["#4f8344","#5e9250"],-178,-140)},
 nickel(){const t=TR(450,612,.24),V=[[412,11],[526,38],[620,113],[676,216],[681,328],[636,425],[541,482],[414,473],[296,395],[232,272],[230,140],[300,46]],C=[458,247],pl=(a,k=1)=>"M"+a.map(p=>`${C[0]+(p[0]-C[0])*k} ${C[1]+(p[1]-C[1])*k}`).join("L")+"Z",ink="#7c8994",hi="#f4f7f9";
  let s=P("M104 0L107 -96H114L117 0Z","#c9a79b")+P("M111 0L111.500 -96H114L117 0Z","#a98678")+P("M124 0L125 -34H130L131 0Z","#b9968a");
  s+=P("M-72 0Q-44 -16 0 -17T72 0Z","#8d8178")+P("M10 -17Q46 -13 72 0H18Z","#6d635c")+P(t("M397 466L425 470L425 556L397 556ZM499 476L525 478L525 552L499 552Z"),"#8d98a2")+P(t("M414 466L425 470L425 556L414 556ZM513 476L525 478L525 552L513 552Z"),"#6c7780");
@@ -441,7 +465,7 @@ capespear(){const r=rng(41);let s=P("M30 0V-41H250V0Z",G("#4f8fb9","#27608c",-41
 // size against the hills, and the ground each one stands on: [scale, lift, half width, top colour, bottom colour]
 const SEAT={Calgary:[.8,5,165,"#bfae5c","#a8953f"],"Medicine Hat":[.84,5,120,"#a9a658","#8f9048"],Regina:[.92,5,172,"#9aa653","#84923f"],Winnipeg:[.9,3,165,"#9aae5c","#7f9648"],Sudbury:[.84,0],Ottawa:[.84,5,160,"#7fa35c","#5f8442"],"Montréal":[.9,1],"Québec City":[.84,20],Moncton:[.8,1],"North Sydney":[.88,0]};
 const seat=(n,d)=>{const o=SEAT[n];if(!o)return d;const[k,l,w,a,b]=o;return(w?P(`M${-w} 3Q${f1(-w*.9)} ${-l-3} ${f1(-w*.74)} ${-l-4}H${f1(w*.74)}Q${f1(w*.9)} ${-l-3} ${w} 3Z`,G(a,b,-l-4,3)):"")+`<g transform="translate(0 ${-l}) scale(${k})">${d}</g>`};
-const MARK=[["home",DR.home],["Calgary",DR.calgary],["Medicine Hat",DR.tepee],["Regina",DR.regina],["Winnipeg",DR.winnipeg],["Thunder Bay",DR.thunder],["Sault Ste. Marie",DR.sault],["Sudbury",DR.nickel],["Ottawa",DR.ottawa],["Montréal",DR.montreal],["Québec City",DR.quebec],["Moncton",DR.hopewell],["North Sydney",DR.ferry],["Gander",DR.gander],["St. John's",DR.capespear]].map(([n,f])=>[n,seat(n,f())]).map(([n,d])=>({n,d,k:S.find(p=>p[0]===n)[4]+({"North Sydney":-25,Ottawa:-62,"Montréal":12,"Québec City":17}[n]||0)}));
+const MARK=[["home",DR.home],["Calgary",DR.calgary],["Medicine Hat",DR.tepee],["Regina",DR.regina],["Winnipeg",DR.winnipeg],["Thunder Bay",DR.thunder],["Sault Ste. Marie",DR.niagara],["Sudbury",DR.nickel],["Ottawa",DR.ottawa],["Montréal",DR.montreal],["Québec City",DR.quebec],["Moncton",DR.hopewell],["North Sydney",DR.ferry],["Gander",DR.gander],["St. John's",DR.capespear]].map(([n,f])=>[n,seat(n,f())]).map(([n,d])=>({n,d,k:S.find(p=>p[0]===n)[4]+({"North Sydney":-25,Ottawa:-62,"Montréal":12,"Québec City":17}[n]||0)}));
 $("marks").innerHTML=MARK.map((m,i)=>`<g id="mk${i}"><g transform="translate(0 147)">${m.d}</g></g>`).join("");
 const path=l=>"M"+l.map(p=>p[2]+" "+p[3]).join("L");
 // going keeps to the upper lane, coming home to the lower one
@@ -472,7 +496,7 @@ function show(){
   const pf=S[p.i][4]===S[p.i-1][4]?1:(p.at-S[p.i-1][4])/(S[p.i][4]-S[p.i-1][4]),u=on(UP,p.i,pf),v=on(DN,p.i,pf);
   $("trail").setAttribute("d",p.back?path(UP):path(UP.slice(0,p.i))+"L"+u.join(" "));$("ret").setAttribute("d",p.back?"M"+v.join(" ")+"L"+DN.slice(p.i).map(q=>q[2]+" "+q[3]).join("L"):"");
   $("arr").innerHTML=ARR.map((a,k)=>(k%2===0&&(p.back||a[2]<p.at)?tip(UP,a,"#005fb8",0):"")+(k%2&&p.back&&a[2]>p.at?tip(DN,a,"#d1341f",180):"")).join("");
-  $("place").textContent=p.at<40?"Home":km===TOT||p.near[1]?`Near ${p.near[1]?p.near[0]+", "+p.near[1]:"home"}`:"Near home";
+  $("place").textContent=p.at<40?"Home":Math.abs(p.at-3690)<112?"Side trip: Niagara Falls, ON":km===TOT||p.near[1]?`Near ${p.near[1]?p.near[0]+", "+p.near[1]:"home"}`:"Near home";
   const left=fmt(km)+" km driven";$("dir").textContent=(LAP>1?`Trip ${LAP} · `:"")+left;$("lap").setAttribute("transform",`translate(${p.x.toFixed(1)} ${(p.y-22).toFixed(1)})`);
   $("bar").value=km;
 }
