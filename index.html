@@ -293,7 +293,7 @@ function show(){
   $("cloud").setAttribute("transform",`translate(${-(sc*.08%420)} 0)`);$("far").setAttribute("transform",`translate(${f1(-(sc*.14%W))} 0)`);$("mid").setAttribute("transform",`translate(${f1(-(sc*.5%W))} 0)`);$("near").setAttribute("transform",`translate(${f1(-(sc*1.05%W))} 0)`);$("dash").setAttribute("stroke-dashoffset",sc*1.6%40);
   MARK.forEach((m,i)=>{const x=180+(m.k-p.at)*.9,g=$("mk"+i),on=Math.abs(x-180)<345;g.setAttribute("display",on?"inline":"none");if(on)g.setAttribute("transform",`translate(${x.toFixed(1)} 0)`)});
   $("big").setAttribute("transform",p.back?"translate(360 0) scale(-1 1)":"");
-  const a=sc*9%360*(p.back?-1:1);$("w1").setAttribute("transform",`translate(94 98) rotate(${a})`);$("w2").setAttribute("transform",`translate(329 98) rotate(${a})`);
+  const a=sc*2%360*(p.back?-1:1);$("w1").setAttribute("transform",`translate(94 98) rotate(${a})`);$("w2").setAttribute("transform",`translate(329 98) rotate(${a})`);
   for(const e of document.getElementsByClassName("fl"))if(e.b!==p.back){e.b=p.back;e.setAttribute("transform",p.back?"scale(-1 1)":"")}
   $("mini").setAttribute("transform",`translate(${h})${p.back?" scale(-1 1)":""}`);
   const pf=S[p.i][4]===S[p.i-1][4]?1:(p.at-S[p.i-1][4])/(S[p.i][4]-S[p.i-1][4]),u=on(UP,p.i,pf),v=on(DN,p.i,pf);
