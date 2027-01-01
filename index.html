@@ -110,7 +110,7 @@ tr.new td{background:#eaf3fb}
 <section class="card">
 <svg id="scene" viewBox="0 -30 360 220" role="img" aria-label="White sedan driving through the current province">
 <defs><linearGradient id="sG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f86c4" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></linearGradient><linearGradient id="sR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d636b"/><stop offset="1" stop-color="#3c4148"/></linearGradient><linearGradient id="sH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient></defs>
-<defs id="zd"></defs><rect id="sky" y="-30" width="360" height="190"/><rect y="-30" width="360" height="177" fill="url(#sG)"/><g id="cloud" fill="#fff"></g><g id="far"></g><rect y="70" width="360" height="77" fill="url(#sH)"/><g id="mid"></g><g id="marks"></g><g id="near"></g>
+<defs id="zd"></defs><rect id="sky" style="transition:fill 1.5s" y="-30" width="360" height="190"/><rect y="-30" width="360" height="177" fill="url(#sG)"/><g id="cloud" fill="#fff"></g><g id="far"></g><rect y="70" width="360" height="77" fill="url(#sH)"/><g id="mid"></g><g id="marks"></g><g id="near"></g>
 <rect y="145" width="360" height="4" fill="#a39b8c"/><rect y="148" width="360" height="42" fill="url(#sR)"/><rect y="150.500" width="360" height="1.600" fill="#f4f6f8"/><path id="dash" d="M-60 175H420" stroke="#f2c23c" stroke-width="2.600" stroke-dasharray="22 18"/>
 <g id="big"><ellipse cx="180" cy="164" rx="92" ry="7" fill="url(#cGr)"/><g transform="translate(88 106) scale(.46)"><use href="#cb"/><g id="w1"><use href="#wh"/></g><g id="w2"><use href="#wh"/></g></g></g>
 </svg>
@@ -285,11 +285,18 @@ const ARR=[];{let d=22;for(let i=1;i<S.length;i++){const w=Math.hypot(S[i][2]-S[
 const tip=(l,a,c,t)=>{const q=on(l,a[0],a[1]);return`<path d="M-4.500 -5L6 0L-4.500 5Z" fill="${c}" stroke="#fff" stroke-width="1" transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) rotate(${(a[3]+t).toFixed(0)})"/>`};
 $("cloud").innerHTML=[0,1].map(t=>`<g transform="translate(${t*420} 0)">`+[[40,30,1],[190,20,.8],[310,42,1.15]].map(([x,y,z])=>`<g transform="translate(${x} ${y}) scale(${z})" opacity=".85"><ellipse rx="26" ry="6"/><ellipse cx="-8" cy="-5" rx="12" ry="8"/><ellipse cx="8" cy="-7" rx="14" ry="10"/></g>`).join("")+"</g>").join("");
 $("zd").innerHTML=grads.join("");
+// a new province fades in over the old one, then the old one fades out
+function swap(pr){["far","mid","near"].forEach((id,i)=>{
+  const h=$(id),old=[...h.children],g=document.createElementNS("http://www.w3.org/2000/svg","g");g.innerHTML=R[pr][i+1];h.append(g);
+  if(!old.length||!g.animate)return old.forEach(o=>o.remove());
+  g.animate([{opacity:0},{opacity:1}],{duration:1300,easing:"ease-in-out"});
+  old.forEach((o,k)=>{if(o.out)return;if(k<old.length-2)return o.remove();o.out=1;o.animate([{opacity:1},{opacity:0}],{duration:1200,delay:600,easing:"ease-in-out",fill:"forwards"}).onfinish=()=>o.remove()});
+})}
 let cur="",km=0,raf=0;
 $("static").innerHTML=LAB.map(l=>`<text class="pv" x="${l[1]}" y="${l[2]}" text-anchor="middle">${l[0]}</text>`).join("")+`<polyline points="${S.map(p=>p[2]+","+p[3]).join(" ")}" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>`+[UP,DN].map(l=>`<path d="${path(l)}" fill="none" stroke="#a3aeb9" stroke-width="1.200" stroke-dasharray="3 3"/>`).join("")+[["Winnipeg",-4,22,"middle"],["Montréal",2,21,"middle"],["St. John's",8,-10,"end"],["home",-6,18,"start"]].map(([n,dx,dy,a])=>{const p=S.find(q=>q[0]===n);return`<circle cx="${p[2]}" cy="${p[3]}" r="3" fill="#fff" stroke="#1b1b1b" stroke-width="1.500"/><text x="${p[2]+dx}" y="${p[3]+dy}" text-anchor="${a}">${n==="home"?"Home":n}</text>`}).join("");
 function show(){
   const p=where(km),pr=p.near[1]||"BC",sc=p.at*1.1,h=`${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
-  if(pr!==cur){cur=pr;$("sky").setAttribute("fill",R[pr][0]);$("far").innerHTML=R[pr][1];$("mid").innerHTML=R[pr][2];$("near").innerHTML=R[pr][3]}
+  if(pr!==cur){cur=pr;$("sky").setAttribute("fill",R[pr][0]);swap(pr)}
   $("cloud").setAttribute("transform",`translate(${-(sc*.08%420)} 0)`);$("far").setAttribute("transform",`translate(${f1(-(sc*.14%W))} 0)`);$("mid").setAttribute("transform",`translate(${f1(-(sc*.5%W))} 0)`);$("near").setAttribute("transform",`translate(${f1(-(sc*1.05%W))} 0)`);$("dash").setAttribute("stroke-dashoffset",sc*1.6%40);
   MARK.forEach((m,i)=>{const x=180+(m.k-p.at)*.9,g=$("mk"+i),on=Math.abs(x-180)<345;g.setAttribute("display",on?"inline":"none");if(on)g.setAttribute("transform",`translate(${x.toFixed(1)} 0)`)});
   $("big").setAttribute("transform",p.back?"translate(360 0) scale(-1 1)":"");
