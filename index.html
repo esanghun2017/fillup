@@ -105,13 +105,11 @@ tr.new td{background:#eaf3fb}
   <div class="card bar" id="net" role="alert" hidden><p id="ntext"></p><button class="link" id="retry">Try again</button></div>
   <div class="card bar info" id="saved" role="status" hidden><p id="stext"></p><button class="link" id="undo">Undo</button></div>
   <section class="card" id="kmc">
-    <div class="bar hd"><h2>Mileage</h2><button class="link" id="kmore"></button></div>
+    <h2>Mileage</h2>
     <p class="sub" id="kno"></p>
     <div id="kin">
     <div class="cost"><div><span class="sub" id="kl"></span><b id="kv"></b></div><div><span class="sub">Avg per month</span><b id="kpm"></b></div></div>
     <div class="trio"><div><b id="kd"></b><span class="sub">Dash L/100</span></div><div><b id="kr"></b><span class="sub">Real L/100</span></div><div><b id="kc"></b><span class="sub">Per 100 km</span></div></div>
-    <svg id="kchart" role="img" aria-label="Odometer over time"></svg>
-    <table><thead><tr><th>Date</th><th>km</th><th>Driven</th><th>L/100</th></tr></thead><tbody id="krows"></tbody></table>
     </div>
   </section>
   <section class="card"><h2>Price per litre</h2><svg id="chart" role="img" aria-label="Price per litre at each fill-up"></svg></section>
@@ -174,8 +172,7 @@ dialog::backdrop{background:rgba(0,0,0,.32)}
 #chk{font-size:14px;margin-top:12px}
 .good{color:#0f7b0f}.warn{color:#b3261e}
 .foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px 20px;background:#f3f3f3;border-top:1px solid var(--line)}
-#hint{text-align:center;margin-top:8px}#kmc .cost{margin-top:10px}#kmc th:nth-child(1){width:37%}#kmc th:nth-child(2){width:23%}#kmc th:nth-child(3){width:20%}#kmc th:nth-child(4){width:20%}#kchart{display:block;width:100%;height:150px;margin-top:8px}
-#kchart text{font:12px var(--font);fill:var(--soft)}#kchart .k{font-weight:600;fill:var(--ink)}
+#hint{text-align:center;margin-top:8px}#kmc .cost{margin-top:10px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:12px 0;padding:3px;background:#ececec;border-radius:7px}
 .seg button{height:38px;border:0;border-radius:5px;background:none;font:400 15px var(--font);color:var(--ink);box-shadow:none}
 .seg button[aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.2)}
@@ -260,7 +257,7 @@ $("tback").onclick=()=>{stop();km=TOT;show();$("tripv").hidden=true;document.que
 <script>
 {
 const LS={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
-let data=[],miles=null,start="",freshKm=null,lastKind="",kfull=false,kind="r",scanText="",shotDay="",fresh=null,at=0,full=false,run=0,url=null,msg="",api=LS.get("fillup-url"),key=LS.get("fillup-key");
+let data=[],miles=null,start="",freshKm=null,lastKind="",kind="r",scanText="",shotDay="",fresh=null,at=0,full=false,run=0,url=null,msg="",api=LS.get("fillup-url"),key=LS.get("fillup-key");
 const $=i=>document.getElementById(i);
 const day=s=>{const[y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)/864e5};
 const iso=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -310,20 +307,12 @@ const since=d=>{const [y,m,n]=d.split("-").map(Number),[Y,N,D]=iso().split("-").
 // ---- mileage: each reading is [date, odometer km, dashboard L/100 km or 0]
 const M2=()=>[...(miles||[])].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]-b[1]),sameKm=(a,b)=>a[0]===b[0]&&+a[1]===+b[1],num=n=>Math.round(n).toLocaleString("en-CA");
 function kmDraw(){
-  const m=M2(),has=m.length>0;$("kin").hidden=!has;$("kno").hidden=has;$("kmore").textContent=m.length>4?(kfull?"Show less":`Show all ${m.length}`):"";
+  const m=M2(),has=m.length>0;$("kin").hidden=!has;$("kno").hidden=has;
   $("kno").textContent=miles?"Take a photo of your dashboard to start.":"Update the Apps Script once to record mileage.";
   if(!has)return;
   const a=all(),L=m[m.length-1],s0=start||(a[0]||L)[0],mon=Math.max(1,(day(L[0])-day(s0))/30.44),till=a.filter(r=>r[0]<=L[0]),d=[...m].reverse().find(r=>r[2]>0);
   $("kl").textContent="Odometer, "+nice(L[0]);$("kv").textContent=num(L[1])+" km";$("kpm").textContent=num(L[1]/mon)+" km";
   $("kd").textContent=d?d[2].toFixed(1):"–";$("kr").textContent=till.length?(tot(till,2)/L[1]*100).toFixed(1):"–";$("kc").textContent=till.length?usd(tot(till,3)/L[1]*100):"–";
-  $("krows").innerHTML=m.map((r,i)=>[r,r[1]-(i?m[i-1][1]:0)]).reverse().slice(0,kfull?m.length:4).map(([r,v])=>`<tr class="${freshKm&&sameKm(r,freshKm)?"new":""}"><td><span class="d">${M[+r[0].slice(5,7)-1]}</span><span class="n">${+r[0].slice(8)}</span>${r[0].slice(0,4)}</td><td>${num(r[1])}</td><td>${num(v)}</td><td>${r[2]>0?r[2].toFixed(1):"–"}</td></tr>`).join("");
-  kmChart(m,s0);
-}
-function kmChart(m,s0){
-  const s=$("kchart"),w=s.clientWidth,h=150;if(!w)return;
-  const p=(m[0][0]>s0?[[s0,0]]:[]).concat(m),x0=day(p[0][0]),x1=Math.max(x0+1,day(p[p.length-1][0])),hi=p[p.length-1][1]||1,X=r=>6+(day(r[0])-x0)/(x1-x0)*(w-12),Y=r=>112-Math.min(1,r[1]/hi)*82;
-  const pts=p.map(r=>X(r).toFixed(1)+" "+Y(r).toFixed(1)),E=p[p.length-1];
-  s.innerHTML=`<line x1="6" x2="${w-6}" y1="112" y2="112" stroke="#dcdcdc"/><path d="M${pts.join("L")}L${X(E)} 112L${X(p[0])} 112Z" fill="#005fb8" opacity=".09"/><path d="M${pts.join("L")}" fill="none" stroke="#005fb8" stroke-width="2" stroke-linejoin="round"/>`+p.map(r=>`<circle cx="${X(r)}" cy="${Y(r)}" r="${r===E?4:3}" fill="#005fb8"/>`).join("")+`<text class="k" x="${X(E)}" y="${Y(E)-11}" text-anchor="end">${num(E[1])} km</text><text x="6" y="132">${nice(p[0][0])}</text>`+(p.length>1?`<text x="${w-6}" y="132" text-anchor="end">${nice(E[0])}</text>`:"");
 }
 // Finds the odometer and the average fuel use in the text of a dashboard photo.
 function parseDash(raw){
@@ -427,7 +416,7 @@ async function read(file){
   }catch(e){if(id===run)show({},why(e)+" Type the numbers in, or try again.")}
 }
 $("cam").onchange=$("pic").onchange=e=>read(e.target.files[0]);
-$("kR").onclick=()=>show(parse(scanText));$("kD").onclick=()=>showDash(parseDash(scanText));$("kmore").onclick=()=>{kfull=!kfull;kmDraw()};
+$("kR").onclick=()=>show(parse(scanText));$("kD").onclick=()=>showDash(parseDash(scanText));
 $("stop").onclick=close;$("dlg").addEventListener("cancel",e=>{e.preventDefault();if(!$("stop").disabled)close()});
 $("more").onclick=()=>{full=!full;draw()};
 for(const i of["fd","fp","ff","ft","ed","eo","ea"])$(i).addEventListener("input",check);
@@ -451,7 +440,7 @@ $("undo").onclick=async()=>{const u=$("undo");u.disabled=true;try{if(lastKind===
 $("retry").onclick=load;
 document.addEventListener("visibilitychange",()=>{if(api&&key&&!document.hidden&&Date.now()-at>3e5&&!$("dlg").open)load()});
 document.addEventListener("gesturestart",e=>e.preventDefault());
-const ro=new ResizeObserver(()=>{chart();kmDraw()});ro.observe($("chart"));
+const ro=new ResizeObserver(chart);ro.observe($("chart"));
 function setup(can){document.querySelector("main").hidden=true;$("setup").hidden=false;$("su").value=api||"";$("sk").value=key||"";seeKey(false);$("sno").hidden=!can;$("old").hidden=can;$("serr").textContent="";scrollTo(0,0)}
 function home(){$("setup").hidden=true;document.querySelector("main").hidden=false;draw()}
 function seeKey(on){$("sk").type=on?"text":"password";$("sks").textContent=on?"Hide key":"Show key"}
